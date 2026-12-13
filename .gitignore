@@ -1,0 +1,26 @@
+# Secrets (local development only)
+.env.local
+*.env.local
+
+# Obsidian workspace state (notes themselves are tracked)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Backend (Maven)
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Web client (Node)
+web/node_modules/
+web/dist/
+
+# Report build intermediates
+tools/report-a2/report.html
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+desktop.ini
+*.log

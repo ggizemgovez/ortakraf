@@ -1,0 +1,61 @@
+filters:
+  and:
+    - file.hasTag("ortakraf")
+    - file.ext == "md"
+    - '!file.hasTag("harita")'
+    - '!file.hasTag("kararlar")'
+    - '!file.hasTag("kaynaklar")'
+properties:
+  file.name:
+    displayName: Doküman
+  note.ozet:
+    displayName: Ne tutar
+  note.durum:
+    displayName: Durum
+  note.odev:
+    displayName: Ödev
+  file.mtime:
+    displayName: Son değişiklik
+views:
+  - type: kanban
+    name: Pano
+    groupBy:
+      property: durum
+      direction: ASC
+    groupOrder:
+      - bekliyor
+      - devam
+      - tamam
+    order:
+      - file.name
+      - ozet
+      - odev
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Dokümanlar
+    order:
+      - file.name
+      - ozet
+      - odev
+      - durum
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: ASC
+    summaries:
+      durum: Filled
+  - type: table
+    name: Bekleyenler
+    filters:
+      and:
+        - durum != "tamam"
+    order:
+      - file.name
+      - ozet
+      - odev
+      - durum
+    sort:
+      - property: file.name
+        direction: ASC

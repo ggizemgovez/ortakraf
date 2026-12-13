@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+<head>
+<meta charset="utf-8">
+<title>CSE305 Assignment 2 – OrtakRaf Agile Planning</title>
+<style>
+@page WordSection1 { size: 595.3pt 841.9pt; margin: 62pt 62pt 62pt 62pt; }
+div.WordSection1 { page: WordSection1; }
+body { font-family: Calibri, sans-serif; font-size: 11pt; line-height: 1.25; }
+p { margin: 0 0 6pt 0; text-align: justify; }
+h1 { font-family: Calibri, sans-serif; font-size: 15pt; color: #2F5496; margin: 16pt 0 6pt 0; page-break-after: avoid; }
+h2 { font-family: Calibri, sans-serif; font-size: 12.5pt; color: #2F5496; margin: 12pt 0 4pt 0; page-break-after: avoid; }
+h3 { font-family: Calibri, sans-serif; font-size: 11.5pt; color: #1F3864; margin: 10pt 0 4pt 0; page-break-after: avoid; }
+p.title { font-size: 17pt; font-weight: bold; text-align: center; margin: 0 0 6pt 0; }
+p.subtitle { font-size: 11.5pt; font-style: italic; text-align: center; margin: 0; }
+p.meta { font-size: 11pt; text-align: center; margin: 10pt 0 0 0; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt 0; }
+th { background: #D9E2F3; border: 1px solid #4472C4; padding: 3pt 5pt; font-size: 9.5pt; text-align: left; vertical-align: top; }
+td { border: 1px solid #4472C4; padding: 3pt 5pt; font-size: 9.5pt; vertical-align: top; text-align: left; }
+tr.total td { font-weight: bold; background: #F2F2F2; }
+p.story { margin: 8pt 0 2pt 0; font-weight: bold; color: #1F3864; page-break-after: avoid; text-align: left; }
+p.storytext { margin: 0 0 2pt 0; page-break-after: avoid; }
+ul, ol { margin-top: 0; margin-bottom: 6pt; }
+li { margin: 0 0 1pt 0; font-size: 10.5pt; }
+p.classes { font-size: 9.5pt; color: #595959; margin: 0 0 4pt 0; }
+p.note { font-size: 10pt; font-style: italic; color: #404040; }
+code { font-family: Consolas, monospace; font-size: 9.5pt; }
+p.flow { text-align: center; font-weight: bold; color: #1F3864; margin: 6pt 0 8pt 0; }
+</style>
+</head>
+<body>
+<div class="WordSection1">
+
+<p class="title">CSE305 Software Engineering – Assignment #2</p>
+<p class="subtitle">OrtakRaf: A Library of Things for Turkish Neighbourhoods</p>
+<p class="subtitle">Agile Process: Themes, Epics, User Stories, Tasks, Product Backlog, Sprint Planning, PSI and MVP</p>
+<p class="meta">Instructor: Assoc. Prof. Fatih Soygazi · Version 1.0</p>
+<p class="meta" style="margin-top:4pt">Student Name: Gizem Gövez · Student No: 231805075</p>
+
+<h1>1. Introduction</h1>
+<p>Assignment #1 described the problem domain of <b>OrtakRaf</b>, a web platform that manages Libraries of Things together with Turkish municipalities, and modelled it with 15 domain classes. This document plans the development of the platform with an <b>Agile (Scrum) process</b>. It breaks the product into themes, epics and user stories, estimates and prioritises them in a product backlog, and plans the sprints that will deliver the product step by step.</p>
+<p>The planning decisions are:</p>
+<ul>
+<li><b>Platform:</b> web application. A REST API (Spring Boot, Java) serves a React web client, so that a mobile client can use the same API later.</li>
+<li><b>Agentic part:</b> an <b>Assistant Agent</b> recommends items to members and reminds them about returns (Theme T5).</li>
+<li><b>Team:</b> the project is individual. All Scrum roles and all tasks are assigned to Gizem Gövez.</li>
+<li><b>Sprint length:</b> 1 week. Short sprints give a working increment and feedback every week.</li>
+<li><b>Estimation:</b> story points on the Fibonacci scale (1, 2, 3, 5, 8, 13). A story with 13 points is too large and must be split.</li>
+<li><b>Prioritisation:</b> MoSCoW (Must, Should, Could, Won't). The <i>Must</i> stories define the MVP.</li>
+<li><b>Velocity:</b> about 20 story points per sprint for one developer.</li>
+<li><b>Tracking:</b> a Trello board (Section 11).</li>
+</ul>
+<p style="margin-top:8pt">The project follows the three phases of the Scrum methodology. This document is the result of the <b>pregame</b> phase: the project is identified, the functional requirements are prioritised and the high-level architecture and target environment are chosen. The <b>game</b> phase consists of the five sprints in Section 7. The <b>postgame</b> phase will prepare the final release with system testing and documentation.</p>
+<p>The planning artefacts are connected as follows:</p>
+<p class="flow">Theme → Epic → User Story → Task&nbsp;&nbsp;|&nbsp;&nbsp;Product Backlog → Sprint Plan → PSI → MVP</p>
+<h2>1.1 Terms and abbreviations used in this document</h2>
+<table>
+<tr><th style="width:24%">Term</th><th>Meaning</th></tr>
+<tr><td>T1 – T5</td><td>Theme numbers (Section 3).</td></tr>
+<tr><td>E1 – E10</td><td>Epic numbers (Section 4).</td></tr>
+<tr><td>US-01 – US-28</td><td>User story numbers (Section 5).</td></tr>
+<tr><td>S1 – S5</td><td>Sprint 1 to Sprint 5 (Section 7).</td></tr>
+<tr><td>T-08.1, T-08.2, …</td><td>Task numbers. The first number is the story the task belongs to (T-08.x are the tasks of US-08); T-00.x are setup tasks (Section 8).</td></tr>
+<tr><td>SP (story point)</td><td>A relative estimate of how big a story is. It compares stories with each other; it is not a number of hours.</td></tr>
+<tr><td>Fibonacci scale</td><td>Only the values 1, 2, 3, 5, 8 and 13 are used as story points. The growing gaps show that larger stories are less certain.</td></tr>
+<tr><td>Velocity</td><td>The number of story points one sprint can complete (about 20 here).</td></tr>
+<tr><td>MoSCoW</td><td>Priority levels: <b>M</b>ust have (the product does not work without it), <b>S</b>hould have (important), <b>C</b>ould have (nice to have), <b>W</b>on't have (not in this term).</td></tr>
+<tr><td>Acceptance criteria</td><td>Testable conditions that must hold for a story to be accepted, written as <i>Given</i> (starting situation) / <i>When</i> (action) / <i>Then</i> (expected result).</td></tr>
+<tr><td>INVEST</td><td>A checklist for good stories: Independent, Negotiable, Valuable, Estimable, Small, Testable.</td></tr>
+<tr><td>Definition of Done</td><td>The common list of conditions a story must meet before it counts as finished (Section 7.2).</td></tr>
+<tr><td>PSI / MVP</td><td>Potentially Shippable Increment (Section 9) / Minimum Viable Product (Section 10).</td></tr>
+</table>
+
+<h1>2. Roles and Personas</h1>
+<h2>2.1 Scrum roles</h2>
+<table>
+<tr><th style="width:25%">Role</th><th style="width:25%">Person</th><th>Responsibility</th></tr>
+<tr><td>Product Owner</td><td>Gizem Gövez</td><td>Writes and prioritises the product backlog.</td></tr>
+<tr><td>Scrum Master</td><td>Gizem Gövez</td><td>Runs the sprint events and keeps the Trello board up to date.</td></tr>
+<tr><td>Developer</td><td>Gizem Gövez</td><td>Designs, implements and tests the increments.</td></tr>
+</table>
+<h2>2.2 User roles</h2>
+<p>Every user role of the system comes from a class of the domain model.</p>
+<table>
+<tr><th style="width:22%">User role</th><th style="width:20%">Domain class</th><th>What the role does</th></tr>
+<tr><td>Visitor</td><td>–</td><td>A person who is not yet a member; registers.</td></tr>
+<tr><td>Member</td><td>Member</td><td>Searches, reserves, borrows and donates items.</td></tr>
+<tr><td>Employee</td><td>Employee</td><td>Hands out items, takes them back and writes condition reports.</td></tr>
+<tr><td>Municipality admin</td><td>Municipality</td><td>Manages branches, categories and items.</td></tr>
+<tr><td>Assistant Agent</td><td>AssistantAgent</td><td>System actor; recommends items and sends reminders.</td></tr>
+</table>
+<h2>2.3 Personas</h2>
+<ul>
+<li><b>Ayşe (34, member, Efeler):</b> Lives in a small flat. Needs a drill twice a year and does not want to buy one.</li>
+<li><b>Mehmet (52, employee):</b> Works at the muhtarlık branch on Tuesdays and Saturdays. Hands out items and checks them on return.</li>
+<li><b>Elif (41, municipality admin):</b> Works for Efeler Municipality. Manages the branches and the item collection.</li>
+<li><b>"Raf" (Assistant Agent):</b> A Turkish-speaking AI helper. Suggests suitable items and reminds members about returns.</li>
+</ul>
+
+<h1>3. Themes</h1>
+<p>A theme is a collection of related user stories that belong to the same functional area. OrtakRaf has five themes. Together they cover all 15 classes of the domain model.</p>
+<table>
+<tr><th style="width:6%">ID</th><th style="width:22%">Theme</th><th>Business value</th><th style="width:28%">Domain classes</th></tr>
+<tr><td>T1</td><td>Inventory &amp; Branch Management</td><td>Municipalities can offer a clear, up-to-date collection of items at their branches.</td><td>Municipality, Branch, Item, Category</td></tr>
+<tr><td>T2</td><td>Membership &amp; Trust</td><td>Only known and reliable neighbours borrow items, so items come back.</td><td>Member, Employee</td></tr>
+<tr><td>T3</td><td>Borrowing Cycle</td><td>The core service: an item goes from the shelf to the member and back in good condition.</td><td>Reservation, Loan, Deposit, ConditionReport, LateFee</td></tr>
+<tr><td>T4</td><td>Donation</td><td>The collection grows from the community itself, at no cost to the municipality.</td><td>Donation, Item</td></tr>
+<tr><td>T5</td><td>Smart Assistant (agentic)</td><td>An AI agent helps members find the right item and reminds them to return it on time.</td><td>AssistantAgent, Recommendation, Reminder</td></tr>
+</table>
+
+<h1>4. Epics</h1>
+<p>An epic is a user story that is too big to fit in one sprint. It is a placeholder for a large requirement and is split into smaller user stories (Section 5); once split, the epic is replaced by its stories. Each epic belongs to one theme, and its size is the sum of its story points.</p>
+<table>
+<tr><th style="width:6%">ID</th><th>Epic (written as a large user story)</th><th style="width:7%">Theme</th><th style="width:15%">Split into</th><th style="width:7%">SP</th></tr>
+<tr><td>E1</td><td><b>Item Catalogue.</b> As a member, I want to explore the collection of my branch, so that I can find objects to borrow.</td><td>T1</td><td>US-01 – US-04</td><td>9</td></tr>
+<tr><td>E2</td><td><b>Branch &amp; Category Management.</b> As a municipality admin, I want to manage branches, categories and items, so that the collection stays accurate.</td><td>T1</td><td>US-05 – US-07</td><td>10</td></tr>
+<tr><td>E3</td><td><b>Registration &amp; Login.</b> As a visitor, I want to join OrtakRaf and use it securely, so that I can borrow from the library.</td><td>T2</td><td>US-08 – US-10</td><td>8</td></tr>
+<tr><td>E4</td><td><b>Identity &amp; Trust Score.</b> As an employee, I want to verify members and know how reliable they are, so that items are lent safely.</td><td>T2</td><td>US-11 – US-12</td><td>7</td></tr>
+<tr><td>E5</td><td><b>Reservation.</b> As a member, I want to reserve items in advance, so that they are ready when I come to the branch.</td><td>T3</td><td>US-13 – US-14</td><td>8</td></tr>
+<tr><td>E6</td><td><b>Checkout &amp; Return.</b> As an employee, I want to hand out and take back items with a record of their condition, so that damage can be traced.</td><td>T3</td><td>US-15 – US-17</td><td>12</td></tr>
+<tr><td>E7</td><td><b>Deposit &amp; Late Fee.</b> As a municipality admin, I want deposits and late fees to be handled, so that items are protected and returned on time.</td><td>T3</td><td>US-18 – US-21</td><td>11</td></tr>
+<tr><td>E8</td><td><b>Donation.</b> As a member, I want to donate my unused objects, so that my neighbours can use them.</td><td>T4</td><td>US-22 – US-23</td><td>6</td></tr>
+<tr><td>E9</td><td><b>Personal Recommendations.</b> As a member, I want the assistant to suggest useful items, so that I discover what I need.</td><td>T5</td><td>US-24 – US-25</td><td>11</td></tr>
+<tr><td>E10</td><td><b>Return Reminders.</b> As a member, I want the assistant to remind me about my returns, so that I do not return items late.</td><td>T5</td><td>US-26 – US-28</td><td>10</td></tr>
+<tr class="total"><td></td><td>Total</td><td></td><td>28 stories</td><td>92</td></tr>
+</table>
+
+<h1>5. User Stories</h1>
+<p>Every story follows the form <i>"As a [role], I want [goal], so that [benefit]"</i> and has acceptance criteria in the <i>Given / When / Then</i> form. Each story also shows its story points (SP), MoSCoW priority, planned sprint and the domain classes it uses. All stories were checked against the INVEST criteria; the largest story has 8 points, so no story needs to be split.</p>
+<p>The acceptance criteria use the values of the <i>status</i> attributes of the domain model (Assignment #1). They are written in capital letters and mean:</p>
+<table>
+<tr><th style="width:18%">Domain class</th><th style="width:18%">Status value</th><th>Meaning</th></tr>
+<tr><td>Item</td><td><code>AVAILABLE</code></td><td>On the shelf; it can be reserved.</td></tr>
+<tr><td>Item</td><td><code>ON_LOAN</code></td><td>A member has borrowed it.</td></tr>
+<tr><td>Item</td><td><code>RETIRED</code></td><td>Removed from the collection.</td></tr>
+<tr><td>Reservation</td><td><code>PENDING</code></td><td>Reserved; the member has not picked the item up yet.</td></tr>
+<tr><td>Reservation</td><td><code>FULFILLED</code></td><td>The member picked the item up and a loan started.</td></tr>
+<tr><td>Reservation</td><td><code>CANCELLED</code></td><td>The member cancelled the reservation.</td></tr>
+<tr><td>Loan</td><td><code>ACTIVE</code></td><td>The item is with the member.</td></tr>
+<tr><td>Loan</td><td><code>RETURNED</code></td><td>The item was brought back.</td></tr>
+<tr><td>Deposit</td><td><code>HELD</code></td><td>The deposit is kept while the item is on loan.</td></tr>
+<tr><td>Deposit</td><td><code>REFUNDED</code></td><td>Given back to the member after a good return.</td></tr>
+<tr><td>Deposit</td><td><code>WITHHELD</code></td><td>Kept by the library because the item was damaged.</td></tr>
+</table>
+<p>Attribute names such as <code>identityVerified</code>, <code>paid</code> and <code>trustScore</code> are also taken from the domain model.</p>
+{{STORIES}}
+<h3>Won't have (this term)</h3>
+<ul>
+<li>Mobile application. It will use the same REST API after the web version.</li>
+<li>Real e-Devlet integration. In US-11 an employee confirms the identity check manually.</li>
+<li>Online payment of deposits and fees. Deposits and fees are paid at the branch.</li>
+</ul>
+
+<h1>6. Product Backlog</h1>
+<p>The product backlog is the ordered list of everything that will be delivered, in the sequence in which it should be delivered. For every item it holds the Product Owner's assessment of <b>business value</b> (the MoSCoW priority) and the development team's assessment of <b>effort</b> (the story points). <i>Must</i> stories come first, then <i>Should</i> and <i>Could</i>. Inside the same priority, dependencies decide the order. For example, login comes before the catalogue, and reservation comes before checkout. The top of the backlog becomes the content of the first sprint.</p>
+{{BACKLOG}}
+<p>Summary by priority:</p>
+<table>
+<tr><th>Priority</th><th>Stories</th><th>Story points</th></tr>
+<tr><td>Must</td><td>12</td><td>37</td></tr>
+<tr><td>Should</td><td>8</td><td>27</td></tr>
+<tr><td>Could</td><td>8</td><td>28</td></tr>
+<tr class="total"><td>Total</td><td>28</td><td>92</td></tr>
+</table>
+
+<h1>7. Sprint Planning</h1>
+<p>The backlog has 92 story points. With a velocity of about 20 points per sprint, the product will be delivered in <b>five one-week sprints</b>.</p>
+<table>
+<tr><th style="width:6%">Sprint</th><th style="width:19%">Dates</th><th>Sprint goal</th><th style="width:22%">Stories</th><th style="width:6%">SP</th></tr>
+<tr><td>S1</td><td>09.12 – 15.12.2026</td><td>Set up the project and let members register, log in and browse the catalogue.</td><td>US-08, 09, 10, 01, 02, 03, 04</td><td>17</td></tr>
+<tr><td>S2</td><td>16.12 – 22.12.2026</td><td>Complete the borrowing cycle: reserve, check out and return an item. <b>(MVP)</b></td><td>US-13, 14, 15, 16, 17</td><td>20</td></tr>
+<tr><td>S3</td><td>23.12 – 29.12.2026</td><td>Let admins manage the collection and handle deposits and late fees.</td><td>US-05, 07, 11, 18, 19, 20</td><td>19</td></tr>
+<tr><td>S4</td><td>30.12.2026 – 05.01.2027</td><td>Add the Assistant Agent: return reminders and personal recommendations.</td><td>US-26, 27, 24, 25</td><td>19</td></tr>
+<tr><td>S5</td><td>06.01 – 12.01.2027</td><td>Add donations, trust score and the remaining improvements.</td><td>US-12, 22, 23, 06, 21, 28</td><td>17</td></tr>
+<tr class="total"><td></td><td></td><td>Total</td><td></td><td>92</td></tr>
+</table>
+<p>Sprint 1 is planned below the velocity (17 points) because it also includes the technical setup of the project, which has no story points.</p>
+<p>The Assistant Agent is planned for Sprint 4 because its recommendations and reminders need loan data from the borrowing cycle (Sprint 2).</p>
+<h2>7.1 Sprint events (adapted for one developer)</h2>
+<ul>
+<li><b>Sprint planning</b> (first day): first, select the product backlog items that fit into the sprint and agree on the sprint goal; second, break them into tasks. The result is the sprint backlog.</li>
+<li><b>Daily scrum</b> (15 minutes at most): a short daily note answering the three questions "What did I do since yesterday?", "What will I do today?" and "Are there any impediments?", written as a comment on the Trello card.</li>
+<li><b>Sprint review</b> (last day): review the completed and the not completed work, demonstrate the increment (demo with screenshots) and decide what to work on next.</li>
+<li><b>Sprint retrospective</b> (last day): reflect on the sprint and agree on process improvement actions for the next sprint.</li>
+<li><b>Backlog refinement</b> (during the sprint): the Product Owner updates stories, priorities and estimates of the product backlog.</li>
+</ul>
+<h2>7.2 Definition of Done</h2>
+<p>A story is <i>done</i> when:</p>
+<ol>
+<li>the code is merged into the <code>main</code> branch,</li>
+<li>all acceptance criteria are met,</li>
+<li>JUnit tests for the service layer are written and pass (<code>mvn test</code>),</li>
+<li>the feature has been tried in the web interface, and</li>
+<li>the Trello card is in the <b>Done</b> list.</li>
+</ol>
+
+<h1>8. Sprint 1 Backlog and Tasks</h1>
+<p>The sprint backlog is the list of work for the next sprint. It is built by selecting product backlog items in priority order from the top of the product backlog until the sprint is full, and by breaking them into tasks. A task is an element of a story: a stepping stone that takes the story to <i>Done</i>. Tasks are estimated in hours and written during sprint planning, so only the Sprint 1 backlog is listed here; the tasks of later sprints will be written at their own sprint planning. All tasks are assigned to <b>Gizem Gövez</b>.</p>
+<p><b>Sprint 1 backlog:</b> US-08, US-09, US-10, US-01, US-02, US-03 and US-04 (17 story points), plus the technical setup of the project.</p>
+<p>Task types: <b>BE</b> = backend (server side), <b>FE</b> = frontend (web pages), <b>DB</b> = database, <b>T</b> = test, <b>OPS</b> = project infrastructure. The tasks use the following technologies:</p>
+<table>
+<tr><th style="width:28%">Technology</th><th>What it is used for</th></tr>
+<tr><td>Java 21, Spring Boot 3, Maven</td><td>The server application. It offers a REST API: web addresses such as <code>GET /api/items</code> that the web client (and later a mobile app) calls. Maven builds the project and manages its libraries.</td></tr>
+<tr><td>PostgreSQL, Spring Data JPA, Flyway</td><td>PostgreSQL is the database. JPA maps the domain classes to database tables. Flyway creates and updates the tables step by step (migrations).</td></tr>
+<tr><td>Spring Security, JWT, BCrypt</td><td>Login and access control. After login the user receives a JWT, a signed token that is sent with every request. BCrypt stores passwords in hashed form, never as plain text.</td></tr>
+<tr><td>JUnit 5</td><td>Unit tests for the server code (<code>mvn test</code>).</td></tr>
+<tr><td>React, TypeScript, Vite</td><td>The web client: the pages the users see in the browser.</td></tr>
+<tr><td>Docker Compose</td><td>Starts the PostgreSQL database on the developer's computer with one command.</td></tr>
+<tr><td>Git, GitHub Actions</td><td>Version control. GitHub Actions builds the project and runs all tests automatically after every push (continuous integration).</td></tr>
+<tr><td>HTTP 403 / 404</td><td>Standard server answers: 403 = access denied, 404 = not found.</td></tr>
+</table>
+{{TASKS}}
+<h3>Sprint 1 effort summary</h3>
+<table>
+<tr><th>Group</th><th>Hours</th></tr>
+<tr><td>Technical setup</td><td>9</td></tr>
+<tr><td>US-08 Register</td><td>6</td></tr>
+<tr><td>US-09 Member login</td><td>7</td></tr>
+<tr><td>US-10 Employee login</td><td>4</td></tr>
+<tr><td>US-01 Browse items</td><td>7</td></tr>
+<tr><td>US-02 Filter by category</td><td>2.5</td></tr>
+<tr><td>US-03 Search by name</td><td>2.5</td></tr>
+<tr><td>US-04 View item details</td><td>3</td></tr>
+<tr><td>Sprint events</td><td>3</td></tr>
+<tr class="total"><td>Total</td><td>44</td></tr>
+</table>
+<h3>Sprint burndown chart</h3>
+<p>The sprint burndown chart shows the remaining task hours of the sprint backlog and will be updated every day of the sprint. The ideal line for Sprint 1 starts at 44 hours and falls by about 6.3 hours per day:</p>
+<table>
+<tr><th>Day</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><td>Ideal remaining hours</td><td>44</td><td>37.7</td><td>31.4</td><td>25.1</td><td>18.9</td><td>12.6</td><td>6.3</td><td>0</td></tr>
+</table>
+
+<h1>9. Potentially Shippable Increments (PSI)</h1>
+<p>A PSI is the sum of all product backlog items completed during a sprint, integrated with the work of all previous sprints. Each sprint will therefore end with a working, tested and integrated increment that could be released to users, and every PSI contains the PSIs before it.</p>
+<table>
+<tr><th style="width:7%">Sprint</th><th>Potentially shippable increment</th><th style="width:15%">Stories</th><th style="width:30%">Demo scenario</th></tr>
+<tr><td>S1</td><td>A visitor registers, logs in and browses the branch catalogue with category filter, search and item details. Employees can log in.</td><td>US-01–04, 08–10</td><td>Ayşe registers, logs in, filters "Tools" and opens "Bosch Drill".</td></tr>
+<tr><td>S2</td><td>A member reserves an item; an employee checks it out and takes it back with condition reports. <b>This is the MVP.</b></td><td>US-13–17</td><td>Ayşe reserves the drill; Mehmet checks it out and later records the return.</td></tr>
+<tr><td>S3</td><td>Admins manage items and branches; deposits are held and settled; late returns create a late fee.</td><td>US-05, 07, 11, 18–20</td><td>Elif adds a tent; Ayşe returns an item late and a fee is created.</td></tr>
+<tr><td>S4</td><td>The Assistant Agent sends due-date and overdue reminders and shows personal recommendations.</td><td>US-24–27</td><td>Ayşe gets an e-mail the day before the due date and sees "You may also need: Ladder".</td></tr>
+<tr><td>S5</td><td>Members donate items, trust scores change with behaviour, members choose a reminder channel.</td><td>US-06, 12, 21–23, 28</td><td>Ayşe donates a sewing machine; Mehmet accepts it into the branch.</td></tr>
+</table>
+
+<h1>10. Minimum Viable Product (MVP)</h1>
+<p><b>Goal:</b> prove the core idea of OrtakRaf: a neighbour can borrow an object from a municipal branch instead of buying it, and give it back.</p>
+<p class="flow">Register → Log in → Browse catalogue → Reserve → Check out (condition report) → Return (condition report)</p>
+<p><b>Scope:</b> the 12 <i>Must</i> stories (37 points): US-01, US-02, US-03, US-04, US-08, US-09, US-10, US-13, US-14, US-15, US-16 and US-17. The MVP is targeted for the end of <b>Sprint 2</b>. It has just the core features needed to deploy the product, and no more.</p>
+<p><b>Deployment:</b> the MVP will first be deployed to a subset of users: a pilot at the two branches of Efeler Municipality.</p>
+<p><b>Seed data</b> (sample data loaded automatically when the system starts): one municipality (Efeler), two branches, five categories and about 20 items will be loaded at start-up, so the admin screens are not needed for the MVP.</p>
+<p><b>Success criteria:</b></p>
+<ul>
+<li>A member can complete the whole flow without help in under 5 minutes.</li>
+<li>No item can be reserved twice for the same dates.</li>
+<li>Every loan has a checkout and a return condition report.</li>
+</ul>
+<p><b>Not in the MVP:</b></p>
+<table>
+<tr><th style="width:35%">Feature</th><th>Reason</th><th style="width:12%">Planned</th></tr>
+<tr><td>Item and branch admin screens</td><td>Seed data is enough to test the borrowing cycle.</td><td>S3</td></tr>
+<tr><td>Deposit and late fee</td><td>Important, but the cycle works without them.</td><td>S3</td></tr>
+<tr><td>Assistant Agent (reminders, recommendations)</td><td>Needs real loan history first.</td><td>S4</td></tr>
+<tr><td>Donation, trust score</td><td>Nice to have.</td><td>S5</td></tr>
+<tr><td>Real e-Devlet integration, online payment, mobile app</td><td>External services and a new platform; out of scope this term.</td><td>Won't</td></tr>
+</table>
+
+<h1>11. Trello Board</h1>
+<p>The sprints are tracked on a Trello board called <b>OrtakRaf – Scrum Board</b> (Figure 1).</p>
+<ul>
+<li><b>Lists:</b> Product Backlog · Sprint 1 Backlog · To Do · In Progress · Done</li>
+<li><b>Cards:</b> one card per user story, with the story text, the acceptance criteria as a checklist and the story points. The tasks of the current sprint are added to the story card as a second checklist.</li>
+<li><b>Labels:</b> one colour per theme (T1 green, T2 yellow, T3 blue, T4 purple, T5 pink) and one per MoSCoW priority (Must red, Should orange, Could grey).</li>
+<li><b>Workflow:</b> at sprint planning, the selected cards move from Product Backlog to the sprint backlog list (Sprint 1 Backlog). During the sprint they move through To Do → In Progress → Done. A card reaches Done only when the Definition of Done is met.</li>
+</ul>
+<p>The board contains 29 cards: the technical setup card and the seven Sprint 1 stories in the <i>Sprint 1 Backlog</i> list, and the other 21 stories in the <i>Product Backlog</i> list in priority order. Every story card has its acceptance criteria as a checklist; the Sprint 1 cards also have their tasks (with type and hours) as a second checklist.</p>
+<p style="text-align:center; margin-top:8pt"><img src="file:///C:/-%20gizem/projects/library%20of%20things/assignment2/trello-board-sprint1-planning.png" width="620" alt="Trello board"></p>
+<p class="note" style="text-align:center">Figure 1. The OrtakRaf Trello board after sprint planning: the Sprint 1 backlog is selected, and the To Do, In Progress and Done lists are ready for the sprint.</p>
+
+<h1>12. Traceability: Domain Model to User Stories</h1>
+<p>Every class of the domain model from Assignment #1 is used by at least one user story.</p>
+<table>
+<tr><th style="width:25%">Domain class</th><th>User stories</th></tr>
+<tr><td>Municipality</td><td>US-05, US-07</td></tr>
+<tr><td>Branch</td><td>US-01, US-04, US-05, US-07, US-08, US-10, US-23</td></tr>
+<tr><td>Item</td><td>US-01, US-02, US-03, US-04, US-05, US-13, US-15, US-16, US-18, US-23, US-24</td></tr>
+<tr><td>Category</td><td>US-02, US-04, US-05, US-06</td></tr>
+<tr><td>Member</td><td>US-01, US-08, US-09, US-11, US-12, US-13, US-14, US-17, US-21, US-22, US-24, US-25, US-28</td></tr>
+<tr><td>Employee</td><td>US-10, US-11, US-15, US-16, US-21, US-23</td></tr>
+<tr><td>Donation</td><td>US-22, US-23</td></tr>
+<tr><td>Reservation</td><td>US-13, US-14, US-15</td></tr>
+<tr><td>Loan</td><td>US-12, US-15, US-16, US-17, US-18, US-20, US-26, US-27</td></tr>
+<tr><td>Deposit</td><td>US-18, US-19</td></tr>
+<tr><td>ConditionReport</td><td>US-15, US-16, US-19</td></tr>
+<tr><td>LateFee</td><td>US-20, US-21, US-27</td></tr>
+<tr><td>AssistantAgent</td><td>US-24, US-26, US-27</td></tr>
+<tr><td>Recommendation</td><td>US-24, US-25</td></tr>
+<tr><td>Reminder</td><td>US-26, US-27, US-28</td></tr>
+</table>
+
+<p style="margin-top:14pt">References: C. Larman, <i>Applying UML and Patterns</i>, 3rd Ed., Addison-Wesley, 2004. K. S. Rubin, <i>Essential Scrum: A Practical Guide to the Most Popular Agile Process</i>, Addison-Wesley, 2012. K. Schwaber and J. Sutherland, <i>The Scrum Guide</i>, 2017. M. Cohn, <i>User Stories Applied: For Agile Software Development</i>, Addison-Wesley, 2004.</p>
+
+</div>
+</body>
+</html>
