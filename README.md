@@ -9,7 +9,6 @@ CSE305 Software Engineering term project (Aydın Adnan Menderes University). Ort
 | `backend/` | REST API – Java 21, Spring Boot 4, Maven, PostgreSQL, Flyway, JUnit 5 |
 | `web/` | Web client – React, TypeScript, Vite |
 | `assigment1/`, `assignment2/`, `assignment3/` | Course reports and assignment briefs |
-| `tools/` | Scripts that build the reports |
 
 ## Process
 

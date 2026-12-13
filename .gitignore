@@ -10,9 +10,6 @@ backend/.mvn/wrapper/maven-wrapper.jar
 web/node_modules/
 web/dist/
 
-# Report build intermediates
-tools/report-a2/report.html
-
 # Office lock files (created while a document is open)
 ~$*
 
