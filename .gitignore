@@ -17,6 +17,9 @@ web/dist/
 # Report build intermediates
 tools/report-a2/report.html
 
+# Office lock files (created while a document is open)
+~$*
+
 # IDE / OS
 .idea/
 .vscode/
