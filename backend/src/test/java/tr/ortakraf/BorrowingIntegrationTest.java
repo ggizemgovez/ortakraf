@@ -198,4 +198,17 @@ class BorrowingIntegrationTest {
 		send(get("/api/items/" + drill), ayse).andExpect(jsonPath("$.available", is(true)));
 		send(get("/api/reservations"), ayse).andExpect(jsonPath("$[0].status", is("FULFILLED")));
 	}
+
+	@Test
+	@DisplayName("US-17: a member sees their own loans through the API; an employee gets 403")
+	void myLoans() throws Exception {
+		checkout(mehmet, idOf(reserve(ayse, today, today.plusDays(2)))).andExpect(status().isCreated());
+
+		send(get("/api/loans"), ayse).andExpect(status().isOk())
+			.andExpect(jsonPath("$[0].itemName", is("Bosch Drill")))
+			.andExpect(jsonPath("$[0].daysLeft", is(2)))
+			.andExpect(jsonPath("$[0].overdue", is(false)));
+		send(get("/api/loans"), fatma).andExpect(jsonPath("$.length()", is(0)));
+		send(get("/api/loans"), mehmet).andExpect(status().isForbidden());
+	}
 }

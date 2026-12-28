@@ -1,6 +1,7 @@
 package tr.ortakraf.loan;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -99,6 +100,16 @@ public class Loan {
 		returnDate = today;
 		item.takeBack(condition);
 		addReport(employee, condition, notes, today);
+	}
+
+	/** Days until the due date; negative when the due date has passed. */
+	public long daysLeft(LocalDate today) {
+		return ChronoUnit.DAYS.between(today, dueDate);
+	}
+
+	/** US-17: the item is still with the member after the due date. */
+	public boolean isOverdue(LocalDate today) {
+		return status == LoanStatus.ACTIVE && today.isAfter(dueDate);
 	}
 
 	private void addReport(Employee employee, ItemCondition condition, String notes, LocalDate today) {

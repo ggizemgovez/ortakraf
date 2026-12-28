@@ -23,6 +23,7 @@ import tr.ortakraf.employee.EmployeeRepository;
 import tr.ortakraf.loan.LoanDtos.CheckoutRequest;
 import tr.ortakraf.loan.LoanDtos.DeskLoanDto;
 import tr.ortakraf.loan.LoanDtos.DeskReservationDto;
+import tr.ortakraf.loan.LoanDtos.MyLoanDto;
 import tr.ortakraf.loan.LoanDtos.ReturnRequest;
 import tr.ortakraf.member.Member;
 import tr.ortakraf.member.MemberRepository;
@@ -33,7 +34,7 @@ import tr.ortakraf.reservation.ReservationStatus;
 import tr.ortakraf.support.FixedClock;
 import tr.ortakraf.support.FixedClock.MutableClock;
 
-/** T-15.3, T-16.2: the desk rules against the real schema and seed data. */
+/** T-15.3, T-16.2, T-17.2: the desk rules against the real schema and seed data. */
 @DataJpaTest
 @Import({ LoanService.class, ReservationService.class, FixedClock.class })
 class LoanServiceTest {
@@ -221,5 +222,43 @@ class LoanServiceTest {
 		takeBack(mehmet, checkout(mehmet, reserve(0, 3)).id());
 
 		assertThat(reserve(0, 1)).isPositive();
+	}
+
+	@Test
+	@DisplayName("US-17: my loans shows the item, the due date and the days left")
+	void myLoansShowsDaysLeft() {
+		checkout(mehmet, reserve(0, 3));
+
+		assertThat(service.mine(ayse)).singleElement().satisfies(loan -> {
+			assertThat(loan.itemName()).isEqualTo("Bosch Drill");
+			assertThat(loan.dueDate()).isEqualTo(TODAY.plusDays(3));
+			assertThat(loan.daysLeft()).isEqualTo(3);
+			assertThat(loan.overdue()).isFalse();
+		});
+	}
+
+	@Test
+	@DisplayName("US-17: a loan is not overdue on its due date, but is from the next day on")
+	void overdueAfterDueDate() {
+		checkout(mehmet, reserve(0, 3));
+
+		clock.setToday(TODAY.plusDays(3));
+		assertThat(service.mine(ayse)).extracting(MyLoanDto::overdue).containsExactly(false);
+		clock.setToday(TODAY.plusDays(4));
+		assertThat(service.mine(ayse)).extracting(MyLoanDto::overdue).containsExactly(true);
+		assertThat(service.mine(ayse)).extracting(MyLoanDto::daysLeft).containsExactly(-1L);
+	}
+
+	@Test
+	@DisplayName("US-17: returned loans and the loans of other members are not listed")
+	void onlyOwnActiveLoans() {
+		long id = checkout(mehmet, reserve(0, 3)).id();
+		long other = members.save(new Member("Fatma Kaya", "+90 532 000 00 01", "fatma@example.com", "hash",
+				branches.findById(1L).orElseThrow())).getId();
+
+		assertThat(service.mine(other)).isEmpty();
+		takeBack(mehmet, id);
+		em.flush();
+		assertThat(service.mine(ayse)).isEmpty();
 	}
 }

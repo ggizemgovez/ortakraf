@@ -35,6 +35,17 @@ public final class LoanDtos {
 		}
 	}
 
+	/** An active loan as the member sees it. */
+	public record MyLoanDto(Long id, Long itemId, String itemName, String branchName, LocalDate checkoutDate,
+			LocalDate dueDate, long daysLeft, boolean overdue) {
+
+		static MyLoanDto from(Loan l, LocalDate today) {
+			return new MyLoanDto(l.getId(), l.getItem().getId(), l.getItem().getName(),
+					l.getItem().getBranch().getName(), l.getCheckoutDate(), l.getDueDate(), l.daysLeft(today),
+					l.isOverdue(today));
+		}
+	}
+
 	public record DeskLoanDto(Long id, String memberName, String itemName, ItemCondition itemCondition,
 			LocalDate checkoutDate, LocalDate dueDate, LocalDate returnDate, LoanStatus status) {
 

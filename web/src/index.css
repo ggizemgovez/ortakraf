@@ -102,3 +102,5 @@ button.danger { background: var(--danger); }
 .report { flex-basis: 100%; margin: 0; padding-top: 1rem; border-top: 1px solid var(--line); }
 .report textarea { resize: vertical; }
 .badge-overdue { background: #fbeaea; color: var(--danger); }
+.row.overdue { border-color: var(--danger); }
+.row.overdue .due { color: var(--danger); font-weight: 600; }

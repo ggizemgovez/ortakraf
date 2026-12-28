@@ -22,4 +22,11 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
 			order by l.dueDate, l.id
 			""")
 	List<Loan> findActiveAtBranch(long branchId);
+
+	@Query("""
+			select l from Loan l join fetch l.item i join fetch i.branch
+			where l.member.id = :memberId and l.status = tr.ortakraf.loan.LoanStatus.ACTIVE
+			order by l.dueDate, l.id
+			""")
+	List<Loan> findActiveOfMember(long memberId);
 }

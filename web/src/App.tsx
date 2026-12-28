@@ -4,6 +4,7 @@ import { CataloguePage } from './pages/CataloguePage'
 import { CheckoutPage } from './pages/CheckoutPage'
 import { DeskPage } from './pages/DeskPage'
 import { ItemDetailsPage } from './pages/ItemDetailsPage'
+import { LoansPage } from './pages/LoansPage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { ReservationsPage } from './pages/ReservationsPage'
@@ -23,6 +24,7 @@ function Header() {
             <>
               <Link to="/catalogue">Catalogue</Link>
               <Link to="/reservations">My reservations</Link>
+              <Link to="/loans">My loans</Link>
             </>
           )}
           {session.role === 'EMPLOYEE' && <Link to="/desk">Desk</Link>}
@@ -52,6 +54,7 @@ export default function App() {
             <Route path="/catalogue" element={<RequireLogin><CataloguePage /></RequireLogin>} />
             <Route path="/items/:id" element={<RequireLogin><ItemDetailsPage /></RequireLogin>} />
             <Route path="/reservations" element={<RequireLogin role="MEMBER"><ReservationsPage /></RequireLogin>} />
+            <Route path="/loans" element={<RequireLogin role="MEMBER"><LoansPage /></RequireLogin>} />
             <Route path="/desk" element={<RequireLogin role="EMPLOYEE"><DeskPage /></RequireLogin>} />
             <Route path="/desk/checkout" element={<RequireLogin role="EMPLOYEE"><CheckoutPage /></RequireLogin>} />
             <Route path="/desk/return" element={<RequireLogin role="EMPLOYEE"><ReturnPage /></RequireLogin>} />

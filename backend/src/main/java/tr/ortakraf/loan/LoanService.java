@@ -15,11 +15,12 @@ import tr.ortakraf.employee.EmployeeRepository;
 import tr.ortakraf.loan.LoanDtos.CheckoutRequest;
 import tr.ortakraf.loan.LoanDtos.DeskLoanDto;
 import tr.ortakraf.loan.LoanDtos.DeskReservationDto;
+import tr.ortakraf.loan.LoanDtos.MyLoanDto;
 import tr.ortakraf.loan.LoanDtos.ReturnRequest;
 import tr.ortakraf.reservation.Reservation;
 import tr.ortakraf.reservation.ReservationRepository;
 
-/** The branch desk: checkout (US-15) and return (US-16). An employee works only with the items of their own branch. */
+/** Checkout (US-15) and return (US-16) at the branch desk, and the member's own loans (US-17). An employee works only with the items of their own branch. */
 @Service
 public class LoanService {
 
@@ -76,6 +77,13 @@ public class LoanService {
 			.orElseThrow(() -> new ApiErrors.NotFound("Loan " + loanId + " was not found at this branch"));
 		loan.takeBack(employee, request.condition(), trimToNull(request.notes()), LocalDate.now(clock));
 		return DeskLoanDto.from(loan);
+	}
+
+	/** US-17: the member's active loans, the earliest due date first. */
+	@Transactional(readOnly = true)
+	public List<MyLoanDto> mine(long memberId) {
+		LocalDate today = LocalDate.now(clock);
+		return loans.findActiveOfMember(memberId).stream().map(l -> MyLoanDto.from(l, today)).toList();
 	}
 
 	private Employee employee(long id) {

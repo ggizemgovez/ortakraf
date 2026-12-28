@@ -97,6 +97,18 @@ export interface DeskLoan {
   status: 'ACTIVE' | 'RETURNED'
 }
 
+/** daysLeft is negative when the due date has passed. */
+export interface MyLoan {
+  id: number
+  itemId: number
+  itemName: string
+  branchName: string
+  checkoutDate: string
+  dueDate: string
+  daysLeft: number
+  overdue: boolean
+}
+
 export interface DeskMenu {
   employeeName: string
   branchName: string
@@ -171,6 +183,7 @@ export const api = {
     request<Reservation>('/api/reservations', { method: 'POST', body: JSON.stringify({ itemId, startDate, endDate }) }),
   myReservations: () => request<Reservation[]>('/api/reservations'),
   cancelReservation: (id: number) => request<Reservation>(`/api/reservations/${id}/cancel`, { method: 'POST' }),
+  myLoans: () => request<MyLoan[]>('/api/loans'),
   deskReservations: () => request<DeskReservation[]>('/api/desk/reservations'),
   checkout: (reservationId: number, condition: ItemCondition, notes: string) =>
     request<DeskLoan>('/api/desk/checkouts', { method: 'POST', body: JSON.stringify({ reservationId, condition, notes }) }),

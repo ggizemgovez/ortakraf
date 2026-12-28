@@ -32,7 +32,8 @@ The API starts on http://localhost:8080. On the first start Flyway creates the t
 (`V1__sprint1_schema.sql`) and loads the sample catalogue (`V2__seed_catalogue.sql`: Efeler Municipality,
 2 branches, 5 categories, 20 items). `DevDataSeeder` adds one employee per branch:
 `mehmet@ortakraf.local` (Zafer Mahallesi Muhtarlığı) and `zeynep@ortakraf.local` (Efeler Kültür Merkezi),
-both with the password from `ORTAKRAF_SEED_EMPLOYEE_PASSWORD`.
+both with the password from `ORTAKRAF_SEED_EMPLOYEE_PASSWORD`. `DemoLoanSeeder` adds `demo.member@ortakraf.local`
+(same password) with a loan that is three days overdue, to show the overdue view of "My loans".
 
 ## Test
 
@@ -54,5 +55,13 @@ The tests use an in-memory H2 database in PostgreSQL mode and need no running Po
 | GET | `/api/items/{id}` | logged in | US-04 |
 | GET | `/api/categories` | logged in | US-02 |
 | GET | `/api/desk/menu` | EMPLOYEE only (members get 403) | US-10 |
+| POST | `/api/reservations` | MEMBER only | US-13 |
+| GET | `/api/reservations` | MEMBER only | US-14 |
+| POST | `/api/reservations/{id}/cancel` | MEMBER only, own reservation | US-14 |
+| GET | `/api/desk/reservations` | EMPLOYEE only, own branch | US-15 |
+| POST | `/api/desk/checkouts` | EMPLOYEE only, own branch | US-15 |
+| GET | `/api/desk/loans` | EMPLOYEE only, own branch | US-16 |
+| POST | `/api/desk/loans/{id}/return` | EMPLOYEE only, own branch | US-16 |
+| GET | `/api/loans` | MEMBER only | US-17 |
 
 After login, send the token with every request: `Authorization: Bearer <token>`.
