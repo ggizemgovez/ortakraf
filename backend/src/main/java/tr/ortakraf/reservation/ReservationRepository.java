@@ -25,6 +25,15 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 	@EntityGraph(attributePaths = { "item", "item.branch" })
 	List<Reservation> findByMemberIdOrderByStartDateDescIdDesc(long memberId);
 
+	@Query("""
+			select r from Reservation r join fetch r.item i join fetch r.member
+			where i.branch.id = :branchId
+			  and r.status = tr.ortakraf.reservation.ReservationStatus.PENDING
+			  and r.endDate >= :today
+			order by r.startDate, r.id
+			""")
+	List<Reservation> findPendingAtBranch(long branchId, LocalDate today);
+
 	/** Locks the row, so that a cancellation and a checkout of the same reservation cannot both succeed. */
 	@Lock(LockModeType.PESSIMISTIC_WRITE)
 	@Query("select r from Reservation r where r.id = :id")

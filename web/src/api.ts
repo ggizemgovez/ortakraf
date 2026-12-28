@@ -75,6 +75,28 @@ export interface Reservation {
   status: ReservationStatus
 }
 
+/** A pending reservation at the branch desk; ready = it can be picked up today. */
+export interface DeskReservation {
+  id: number
+  memberName: string
+  itemName: string
+  itemCondition: ItemCondition
+  startDate: string
+  endDate: string
+  ready: boolean
+}
+
+export interface DeskLoan {
+  id: number
+  memberName: string
+  itemName: string
+  itemCondition: ItemCondition
+  checkoutDate: string
+  dueDate: string
+  returnDate: string | null
+  status: 'ACTIVE' | 'RETURNED'
+}
+
 export interface DeskMenu {
   employeeName: string
   branchName: string
@@ -149,5 +171,8 @@ export const api = {
     request<Reservation>('/api/reservations', { method: 'POST', body: JSON.stringify({ itemId, startDate, endDate }) }),
   myReservations: () => request<Reservation[]>('/api/reservations'),
   cancelReservation: (id: number) => request<Reservation>(`/api/reservations/${id}/cancel`, { method: 'POST' }),
+  deskReservations: () => request<DeskReservation[]>('/api/desk/reservations'),
+  checkout: (reservationId: number, condition: ItemCondition, notes: string) =>
+    request<DeskLoan>('/api/desk/checkouts', { method: 'POST', body: JSON.stringify({ reservationId, condition, notes }) }),
   deskMenu: () => request<DeskMenu>('/api/desk/menu'),
 }

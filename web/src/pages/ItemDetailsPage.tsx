@@ -2,14 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { api, ApiError, type Item } from '../api'
 import { ReserveForm } from '../components/ReserveForm'
+import { conditionText } from '../conditions'
 import { StatusBadge } from '../components/StatusBadge'
-
-const conditionText: Record<Item['condition'], string> = {
-  NEW: 'New',
-  GOOD: 'Good',
-  FAIR: 'Fair',
-  WORN: 'Worn',
-}
 
 const lira = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' })
 

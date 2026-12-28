@@ -13,6 +13,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import tr.ortakraf.branch.Branch;
+import tr.ortakraf.common.ApiErrors;
 
 /** A physical object that can be borrowed. It is held by exactly one branch and belongs to one category. */
 @Entity
@@ -63,6 +64,14 @@ public class Item {
 	/** Only items on the shelf can be reserved (US-04: the "Reserve" button is disabled otherwise). */
 	public boolean isAvailable() {
 		return status == ItemStatus.AVAILABLE;
+	}
+
+	/** US-15: the item leaves the shelf. */
+	public void handOut() {
+		if (!isAvailable()) {
+			throw new ApiErrors.Conflict("This item is not available");
+		}
+		status = ItemStatus.ON_LOAN;
 	}
 
 	public Long getId() {

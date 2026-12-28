@@ -71,6 +71,22 @@ public class Reservation {
 		status = ReservationStatus.CANCELLED;
 	}
 
+	/** The item can be picked up on every day of the reservation, but not before or after it. */
+	public boolean canBePickedUpOn(LocalDate day) {
+		return isPending() && !day.isBefore(startDate) && !day.isAfter(endDate);
+	}
+
+	/** US-15: the member picked the item up. */
+	public void fulfil(LocalDate today) {
+		if (!isPending()) {
+			throw new ApiErrors.Conflict("This reservation is not pending any more");
+		}
+		if (!canBePickedUpOn(today)) {
+			throw new ApiErrors.Conflict("This reservation can only be picked up on the reserved days");
+		}
+		status = ReservationStatus.FULFILLED;
+	}
+
 	public Long getId() {
 		return id;
 	}

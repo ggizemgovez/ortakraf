@@ -76,7 +76,10 @@ class BorrowingIntegrationTest {
 
 	@AfterEach
 	void clean() {
+		jdbc.update("delete from condition_report");
+		jdbc.update("delete from loan");
 		jdbc.update("delete from reservation");
+		jdbc.update("update item set status = 'AVAILABLE', item_condition = 'GOOD' where name = 'Bosch Drill'");
 		members.deleteAll();
 		employees.deleteAll();
 	}
@@ -134,6 +137,32 @@ class BorrowingIntegrationTest {
 			var results = pool.invokeAll(calls);
 			assertThat(List.of(results.get(0).get(), results.get(1).get())).containsExactlyInAnyOrder(201, 409);
 		}
+	}
+
+	private ResultActions checkout(String token, int reservationId) throws Exception {
+		return send(post("/api/desk/checkouts").contentType(MediaType.APPLICATION_JSON)
+			.content("{\"reservationId\":%d,\"condition\":\"GOOD\",\"notes\":\"complete\"}".formatted(reservationId)), token);
+	}
+
+	private int idOf(ResultActions result) throws Exception {
+		return JsonPath.read(result.andExpect(status().isCreated()).andReturn().getResponse().getContentAsString(), "$.id");
+	}
+
+	@Test
+	@DisplayName("US-15: the desk lists the reservation and hands the item out; a member gets 403")
+	void deskCheckout() throws Exception {
+		int reservation = idOf(reserve(ayse, today, today.plusDays(2)));
+
+		send(get("/api/desk/reservations"), mehmet).andExpect(status().isOk())
+			.andExpect(jsonPath("$[0].memberName", is("Ayşe Demir")))
+			.andExpect(jsonPath("$[0].ready", is(true)));
+		checkout(ayse, reservation).andExpect(status().isForbidden());
+		checkout(mehmet, reservation).andExpect(status().isCreated())
+			.andExpect(jsonPath("$.status", is("ACTIVE")))
+			.andExpect(jsonPath("$.dueDate", is(today.plusDays(2).toString())));
+		checkout(mehmet, reservation).andExpect(status().isConflict());
+		send(get("/api/items/" + drill), ayse).andExpect(jsonPath("$.status", is("ON_LOAN")));
+		reserve(fatma, today.plusDays(5), today.plusDays(6)).andExpect(status().isConflict());
 	}
 
 	@Test
