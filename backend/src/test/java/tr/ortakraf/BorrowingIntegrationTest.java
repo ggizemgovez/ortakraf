@@ -179,4 +179,23 @@ class BorrowingIntegrationTest {
 			.andExpect(jsonPath("$.status", is("CANCELLED")));
 		send(post("/api/reservations/" + id + "/cancel"), ayse).andExpect(status().isConflict());
 	}
+
+	@Test
+	@DisplayName("US-13 to US-16: the whole borrowing cycle through the API (MVP)")
+	void wholeCycle() throws Exception {
+		int loan = idOf(checkout(mehmet, idOf(reserve(ayse, today, today.plusDays(2)))));
+		String body = "{\"condition\":\"GOOD\",\"notes\":\"\"}";
+
+		send(get("/api/desk/loans"), mehmet).andExpect(jsonPath("$[0].id", is(loan)));
+		send(post("/api/desk/loans/" + loan + "/return").contentType(MediaType.APPLICATION_JSON).content(body), ayse)
+			.andExpect(status().isForbidden());
+		send(post("/api/desk/loans/" + loan + "/return").contentType(MediaType.APPLICATION_JSON).content(body), mehmet)
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.status", is("RETURNED")))
+			.andExpect(jsonPath("$.returnDate", is(today.toString())));
+		send(post("/api/desk/loans/" + loan + "/return").contentType(MediaType.APPLICATION_JSON).content(body), mehmet)
+			.andExpect(status().isConflict());
+		send(get("/api/items/" + drill), ayse).andExpect(jsonPath("$.available", is(true)));
+		send(get("/api/reservations"), ayse).andExpect(jsonPath("$[0].status", is("FULFILLED")));
+	}
 }

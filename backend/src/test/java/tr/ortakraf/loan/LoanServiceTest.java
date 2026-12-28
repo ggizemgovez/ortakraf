@@ -23,6 +23,7 @@ import tr.ortakraf.employee.EmployeeRepository;
 import tr.ortakraf.loan.LoanDtos.CheckoutRequest;
 import tr.ortakraf.loan.LoanDtos.DeskLoanDto;
 import tr.ortakraf.loan.LoanDtos.DeskReservationDto;
+import tr.ortakraf.loan.LoanDtos.ReturnRequest;
 import tr.ortakraf.member.Member;
 import tr.ortakraf.member.MemberRepository;
 import tr.ortakraf.reservation.ReservationDtos.ReserveRequest;
@@ -32,7 +33,7 @@ import tr.ortakraf.reservation.ReservationStatus;
 import tr.ortakraf.support.FixedClock;
 import tr.ortakraf.support.FixedClock.MutableClock;
 
-/** T-15.3: the desk rules against the real schema and seed data. */
+/** T-15.3, T-16.2: the desk rules against the real schema and seed data. */
 @DataJpaTest
 @Import({ LoanService.class, ReservationService.class, FixedClock.class })
 class LoanServiceTest {
@@ -169,5 +170,56 @@ class LoanServiceTest {
 		reserve(5, 6);
 
 		assertThat(service.pendingReservations(1L)).extracting(DeskReservationDto::ready).containsExactly(true, false);
+	}
+
+	private DeskLoanDto takeBack(long employee, long loan) {
+		return service.takeBack(employee, loan, new ReturnRequest(ItemCondition.FAIR, "scratch on the case"));
+	}
+
+	@Test
+	@DisplayName("US-16: the return sets the return date, the loan RETURNED and the item AVAILABLE")
+	void returnEndsLoan() {
+		long id = checkout(mehmet, reserve(0, 3)).id();
+		em.flush();
+		clock.setToday(TODAY.plusDays(2));
+
+		takeBack(mehmet, id);
+
+		Loan loan = stored(id);
+		assertThat(loan.getStatus()).isEqualTo(LoanStatus.RETURNED);
+		assertThat(loan.getReturnDate()).isEqualTo(TODAY.plusDays(2));
+		assertThat(loan.getItem().getStatus()).isEqualTo(ItemStatus.AVAILABLE);
+		assertThat(loan.getItem().getCondition()).isEqualTo(ItemCondition.FAIR);
+		assertThat(service.activeLoans(1L)).isEmpty();
+	}
+
+	@Test
+	@DisplayName("US-16: the return saves a second condition report, and there is never a third one")
+	void returnSavesSecondReport() {
+		long id = checkout(mehmet, reserve(0, 3)).id();
+		takeBack(mehmet, id);
+
+		assertThatThrownBy(() -> takeBack(mehmet, id)).isInstanceOf(ApiErrors.Conflict.class);
+
+		assertThat(stored(id).getConditionReports()).extracting(ConditionReport::getCondition)
+			.containsExactly(ItemCondition.GOOD, ItemCondition.FAIR);
+	}
+
+	@Test
+	@DisplayName("US-16: an employee sees and takes back only the loans of their own branch")
+	void returnOnlyOwnBranch() {
+		long id = checkout(mehmet, reserve(0, 3)).id();
+
+		assertThat(service.activeLoans(1L)).extracting(DeskLoanDto::id).containsExactly(id);
+		assertThat(service.activeLoans(2L)).isEmpty();
+		assertThatThrownBy(() -> takeBack(zeynep, id)).isInstanceOf(ApiErrors.NotFound.class);
+	}
+
+	@Test
+	@DisplayName("US-16: after the return the item can be reserved again")
+	void itemCanBeReservedAgain() {
+		takeBack(mehmet, checkout(mehmet, reserve(0, 3)).id());
+
+		assertThat(reserve(0, 1)).isPositive();
 	}
 }

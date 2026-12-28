@@ -7,6 +7,7 @@ import { ItemDetailsPage } from './pages/ItemDetailsPage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { ReservationsPage } from './pages/ReservationsPage'
+import { ReturnPage } from './pages/ReturnPage'
 
 function Header() {
   const { session, logout } = useAuth()
@@ -53,6 +54,7 @@ export default function App() {
             <Route path="/reservations" element={<RequireLogin role="MEMBER"><ReservationsPage /></RequireLogin>} />
             <Route path="/desk" element={<RequireLogin role="EMPLOYEE"><DeskPage /></RequireLogin>} />
             <Route path="/desk/checkout" element={<RequireLogin role="EMPLOYEE"><CheckoutPage /></RequireLogin>} />
+            <Route path="/desk/return" element={<RequireLogin role="EMPLOYEE"><ReturnPage /></RequireLogin>} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

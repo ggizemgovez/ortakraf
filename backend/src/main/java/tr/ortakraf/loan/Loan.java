@@ -20,6 +20,7 @@ import jakarta.persistence.OneToOne;
 import jakarta.persistence.OrderBy;
 import tr.ortakraf.catalog.Item;
 import tr.ortakraf.catalog.ItemCondition;
+import tr.ortakraf.common.ApiErrors;
 import tr.ortakraf.employee.Employee;
 import tr.ortakraf.member.Member;
 import tr.ortakraf.reservation.Reservation;
@@ -84,6 +85,20 @@ public class Loan {
 		Loan loan = new Loan(reservation, today);
 		loan.addReport(employee, condition, notes, today);
 		return loan;
+	}
+
+	/**
+	 * US-16: the loan becomes RETURNED and the item AVAILABLE, with a second condition report. A returned
+	 * loan cannot be returned again, so a loan never has more than two reports.
+	 */
+	public void takeBack(Employee employee, ItemCondition condition, String notes, LocalDate today) {
+		if (status != LoanStatus.ACTIVE) {
+			throw new ApiErrors.Conflict("This loan was already returned");
+		}
+		status = LoanStatus.RETURNED;
+		returnDate = today;
+		item.takeBack(condition);
+		addReport(employee, condition, notes, today);
 	}
 
 	private void addReport(Employee employee, ItemCondition condition, String notes, LocalDate today) {

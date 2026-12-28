@@ -174,5 +174,8 @@ export const api = {
   deskReservations: () => request<DeskReservation[]>('/api/desk/reservations'),
   checkout: (reservationId: number, condition: ItemCondition, notes: string) =>
     request<DeskLoan>('/api/desk/checkouts', { method: 'POST', body: JSON.stringify({ reservationId, condition, notes }) }),
+  deskLoans: () => request<DeskLoan[]>('/api/desk/loans'),
+  returnLoan: (loanId: number, condition: ItemCondition, notes: string) =>
+    request<DeskLoan>(`/api/desk/loans/${loanId}/return`, { method: 'POST', body: JSON.stringify({ condition, notes }) }),
   deskMenu: () => request<DeskMenu>('/api/desk/menu'),
 }

@@ -15,10 +15,11 @@ import tr.ortakraf.employee.EmployeeRepository;
 import tr.ortakraf.loan.LoanDtos.CheckoutRequest;
 import tr.ortakraf.loan.LoanDtos.DeskLoanDto;
 import tr.ortakraf.loan.LoanDtos.DeskReservationDto;
+import tr.ortakraf.loan.LoanDtos.ReturnRequest;
 import tr.ortakraf.reservation.Reservation;
 import tr.ortakraf.reservation.ReservationRepository;
 
-/** The branch desk: checkout (US-15). An employee works only with the items of their own branch. */
+/** The branch desk: checkout (US-15) and return (US-16). An employee works only with the items of their own branch. */
 @Service
 public class LoanService {
 
@@ -59,6 +60,22 @@ public class LoanService {
 		Loan loan = Loan.checkout(reservation, employee, request.condition(), trimToNull(request.notes()),
 				LocalDate.now(clock));
 		return DeskLoanDto.from(loans.save(loan));
+	}
+
+	/** Active loans of the branch, the earliest due date first. */
+	@Transactional(readOnly = true)
+	public List<DeskLoanDto> activeLoans(long branchId) {
+		return loans.findActiveAtBranch(branchId).stream().map(DeskLoanDto::from).toList();
+	}
+
+	@Transactional
+	public DeskLoanDto takeBack(long employeeId, long loanId, ReturnRequest request) {
+		Employee employee = employee(employeeId);
+		Loan loan = loans.findForUpdateById(loanId)
+			.filter(l -> worksAtBranchOf(employee, l.getItem()))
+			.orElseThrow(() -> new ApiErrors.NotFound("Loan " + loanId + " was not found at this branch"));
+		loan.takeBack(employee, request.condition(), trimToNull(request.notes()), LocalDate.now(clock));
+		return DeskLoanDto.from(loan);
 	}
 
 	private Employee employee(long id) {

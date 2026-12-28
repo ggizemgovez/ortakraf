@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { api, type DeskMenu } from '../api'
 
-/** US-10: the branch desk for employees (T-10.3). It leads to checkout (US-15). */
+/** US-10: the branch desk for employees (T-10.3). It leads to checkout (US-15) and return (US-16). */
 export function DeskPage() {
   const navigate = useNavigate()
   const [menu, setMenu] = useState<DeskMenu | null>(null)
@@ -24,7 +24,7 @@ export function DeskPage() {
           <button key={a.id} className="desk-action" disabled={!a.enabled}
             onClick={() => navigate(`/desk/${a.id}`)}>
             <span className="desk-label">{a.label}</span>
-            {!a.enabled && <span className="muted small">available in Sprint 2</span>}
+            <span className="small">{a.id === 'checkout' ? 'Hand out a reserved item' : 'Take an item back'}</span>
           </button>
         ))}
       </div>

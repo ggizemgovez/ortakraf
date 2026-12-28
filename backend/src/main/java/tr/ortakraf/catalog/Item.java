@@ -74,6 +74,12 @@ public class Item {
 		status = ItemStatus.ON_LOAN;
 	}
 
+	/** US-16: the item is back on the shelf, in the condition the employee reported. */
+	public void takeBack(ItemCondition reported) {
+		status = ItemStatus.AVAILABLE;
+		condition = reported;
+	}
+
 	public Long getId() {
 		return id;
 	}

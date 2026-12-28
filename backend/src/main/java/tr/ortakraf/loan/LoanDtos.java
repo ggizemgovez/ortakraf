@@ -19,6 +19,11 @@ public final class LoanDtos {
 			@Size(max = 500, message = "At most 500 characters") String notes) {
 	}
 
+	public record ReturnRequest(
+			@NotNull(message = "Choose the condition") ItemCondition condition,
+			@Size(max = 500, message = "At most 500 characters") String notes) {
+	}
+
 	/** A pending reservation at the desk; {@code ready} means that it can be picked up today. */
 	public record DeskReservationDto(Long id, String memberName, String itemName, ItemCondition itemCondition,
 			LocalDate startDate, LocalDate endDate, boolean ready) {
