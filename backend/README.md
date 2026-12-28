@@ -43,7 +43,7 @@ mvnw.cmd test
 
 The tests use an in-memory H2 database in PostgreSQL mode and need no running PostgreSQL.
 
-## API (Sprint 1)
+## API
 
 | Method | Path | Access | Story |
 |--------|------|--------|-------|
