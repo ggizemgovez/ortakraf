@@ -8,12 +8,12 @@ CSE305 Software Engineering term project (Aydın Adnan Menderes University). Ort
 |--------|---------|
 | `backend/` | REST API – Java 21, Spring Boot 4, Maven, PostgreSQL, Flyway, JUnit 5 |
 | `web/` | Web client – React, TypeScript, Vite |
-| `assigment1/`, `assignment2/`, `assignment3/` | Course reports |
-| `assignment4/` | Sprint 2: design diagrams, test output, screenshots |
+| `assigment1/`, `assignment2/`, `assignment3/` | Screenshots from the earlier assignments |
+| `assignment4/` | Sprint 2: design diagrams, test output, burndown chart, screenshots |
 
 ## Process
 
-Agile (Scrum), one-week sprints, tracked on Trello. See `assignment2/OrtakRaf_A2_Agile_Planning_v1.0.pdf` for the themes, epics, user stories, product backlog and sprint plan.
+Agile (Scrum), one-week sprints, tracked on Trello. The reports are submitted separately and are not part of this repository.
 
 ## Running locally
 
