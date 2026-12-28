@@ -47,6 +47,7 @@ public class SecurityConfig {
 				.requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
 				.requestMatchers(HttpMethod.GET, "/api/branches").permitAll()
 				.requestMatchers("/api/desk/**").hasRole(Role.EMPLOYEE.name())
+				.requestMatchers("/api/reservations/**", "/api/loans/**").hasRole(Role.MEMBER.name())
 				.requestMatchers("/api/**").authenticated()
 				.anyRequest().denyAll())
 			.oauth2ResourceServer(rs -> rs.jwt(jwt -> jwt.jwtAuthenticationConverter(rolesFromToken())));

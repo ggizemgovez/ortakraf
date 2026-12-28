@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { api, ApiError, type Item } from '../api'
+import { ReserveForm } from '../components/ReserveForm'
 import { StatusBadge } from '../components/StatusBadge'
 
 const conditionText: Record<Item['condition'], string> = {
@@ -17,7 +18,6 @@ export function ItemDetailsPage() {
   const { id } = useParams()
   const [item, setItem] = useState<Item | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [note, setNote] = useState<string | null>(null)
 
   useEffect(() => {
     api.item(Number(id))
@@ -47,13 +47,8 @@ export function ItemDetailsPage() {
         <dt>Opening hours</dt><dd>{item.branch.openingHours}</dd>
       </dl>
 
-      <button disabled={!item.available}
-        title={item.available ? undefined : 'This item cannot be reserved right now'}
-        onClick={() => setNote('Reservations open in Sprint 2 (US-13).')}>
-        Reserve
-      </button>
+      {item.available ? <ReserveForm item={item} /> : <button disabled title="This item cannot be reserved right now">Reserve</button>}
       {!item.available && <p className="muted">This item is not available at the moment.</p>}
-      {note && <p className="notice">{note}</p>}
     </section>
   )
 }

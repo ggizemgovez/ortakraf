@@ -63,6 +63,18 @@ export interface Member {
   homeBranchName: string
 }
 
+export type ReservationStatus = 'PENDING' | 'FULFILLED' | 'CANCELLED'
+
+export interface Reservation {
+  id: number
+  itemId: number
+  itemName: string
+  branchName: string
+  startDate: string
+  endDate: string
+  status: ReservationStatus
+}
+
 export interface DeskMenu {
   employeeName: string
   branchName: string
@@ -133,5 +145,7 @@ export const api = {
     return request<Page<Item>>(`/api/items?${query}`)
   },
   item: (id: number) => request<Item>(`/api/items/${id}`),
+  reserve: (itemId: number, startDate: string, endDate: string) =>
+    request<Reservation>('/api/reservations', { method: 'POST', body: JSON.stringify({ itemId, startDate, endDate }) }),
   deskMenu: () => request<DeskMenu>('/api/desk/menu'),
 }
