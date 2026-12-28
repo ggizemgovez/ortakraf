@@ -23,3 +23,6 @@ desktop.ini
 
 # Local Claude Code tool settings
 .claude/
+
+# Assignment briefs belong to the course; keep them out of the repository
+CSE305-170-*.pdf
