@@ -1,8 +1,12 @@
 package tr.ortakraf.reservation;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -29,5 +33,15 @@ public class ReservationController {
 	@ResponseStatus(HttpStatus.CREATED)
 	public ReservationDto reserve(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody ReserveRequest request) {
 		return service.reserve(CurrentUser.from(jwt).userId(), request);
+	}
+
+	@GetMapping
+	public List<ReservationDto> mine(@AuthenticationPrincipal Jwt jwt) {
+		return service.mine(CurrentUser.from(jwt).userId());
+	}
+
+	@PostMapping("/{id}/cancel")
+	public ReservationDto cancel(@AuthenticationPrincipal Jwt jwt, @PathVariable long id) {
+		return service.cancel(CurrentUser.from(jwt).userId(), id);
 	}
 }

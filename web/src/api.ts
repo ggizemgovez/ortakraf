@@ -147,5 +147,7 @@ export const api = {
   item: (id: number) => request<Item>(`/api/items/${id}`),
   reserve: (itemId: number, startDate: string, endDate: string) =>
     request<Reservation>('/api/reservations', { method: 'POST', body: JSON.stringify({ itemId, startDate, endDate }) }),
+  myReservations: () => request<Reservation[]>('/api/reservations'),
+  cancelReservation: (id: number) => request<Reservation>(`/api/reservations/${id}/cancel`, { method: 'POST' }),
   deskMenu: () => request<DeskMenu>('/api/desk/menu'),
 }

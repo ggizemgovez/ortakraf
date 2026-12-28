@@ -135,4 +135,19 @@ class BorrowingIntegrationTest {
 			assertThat(List.of(results.get(0).get(), results.get(1).get())).containsExactlyInAnyOrder(201, 409);
 		}
 	}
+
+	@Test
+	@DisplayName("US-14: list and cancel through the API; another member gets 404")
+	void listAndCancel() throws Exception {
+		int id = JsonPath.read(reserve(ayse, today, today.plusDays(2)).andReturn().getResponse().getContentAsString(), "$.id");
+
+		send(get("/api/reservations"), ayse).andExpect(status().isOk())
+			.andExpect(jsonPath("$.length()", is(1)))
+			.andExpect(jsonPath("$[0].branchName", is("Zafer Mahallesi Muhtarlığı")));
+		send(get("/api/reservations"), fatma).andExpect(jsonPath("$.length()", is(0)));
+		send(post("/api/reservations/" + id + "/cancel"), fatma).andExpect(status().isNotFound());
+		send(post("/api/reservations/" + id + "/cancel"), ayse).andExpect(status().isOk())
+			.andExpect(jsonPath("$.status", is("CANCELLED")));
+		send(post("/api/reservations/" + id + "/cancel"), ayse).andExpect(status().isConflict());
+	}
 }

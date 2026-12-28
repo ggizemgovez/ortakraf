@@ -2,6 +2,7 @@ package tr.ortakraf.reservation;
 
 import java.time.Clock;
 import java.time.LocalDate;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,7 +14,7 @@ import tr.ortakraf.member.MemberRepository;
 import tr.ortakraf.reservation.ReservationDtos.ReservationDto;
 import tr.ortakraf.reservation.ReservationDtos.ReserveRequest;
 
-/** Reservations of a member: reserve an item for a date range (US-13). */
+/** Reservations of a member: reserve an item for a date range (US-13), see and cancel them (US-14). */
 @Service
 public class ReservationService {
 
@@ -54,5 +55,22 @@ public class ReservationService {
 			.orElseThrow(() -> new ApiErrors.NotFound("Member " + memberId + " was not found"));
 		return ReservationDto.from(
 				reservations.save(new Reservation(member, item, request.startDate(), request.endDate())));
+	}
+
+	@Transactional(readOnly = true)
+	public List<ReservationDto> mine(long memberId) {
+		return reservations.findByMemberIdOrderByStartDateDescIdDesc(memberId).stream()
+			.map(ReservationDto::from)
+			.toList();
+	}
+
+	/** Another member's reservation answers 404, so nobody can find out which ids exist. */
+	@Transactional
+	public ReservationDto cancel(long memberId, long reservationId) {
+		Reservation reservation = reservations.findForUpdateById(reservationId)
+			.filter(r -> r.getMember().getId() == memberId)
+			.orElseThrow(() -> new ApiErrors.NotFound("Reservation " + reservationId + " was not found"));
+		reservation.cancel();
+		return ReservationDto.from(reservation);
 	}
 }

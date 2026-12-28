@@ -5,6 +5,7 @@ import { DeskPage } from './pages/DeskPage'
 import { ItemDetailsPage } from './pages/ItemDetailsPage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
+import { ReservationsPage } from './pages/ReservationsPage'
 
 function Header() {
   const { session, logout } = useAuth()
@@ -16,7 +17,12 @@ function Header() {
       </Link>
       {session && (
         <nav className="userbar">
-          {session.role === 'MEMBER' && <Link to="/catalogue">Catalogue</Link>}
+          {session.role === 'MEMBER' && (
+            <>
+              <Link to="/catalogue">Catalogue</Link>
+              <Link to="/reservations">My reservations</Link>
+            </>
+          )}
           {session.role === 'EMPLOYEE' && <Link to="/desk">Desk</Link>}
           <span className="muted">{session.fullName} · {session.role === 'EMPLOYEE' ? 'Employee' : 'Member'}</span>
           <button className="link" onClick={() => { logout(); navigate('/login') }}>Log out</button>
@@ -43,6 +49,7 @@ export default function App() {
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/catalogue" element={<RequireLogin><CataloguePage /></RequireLogin>} />
             <Route path="/items/:id" element={<RequireLogin><ItemDetailsPage /></RequireLogin>} />
+            <Route path="/reservations" element={<RequireLogin role="MEMBER"><ReservationsPage /></RequireLogin>} />
             <Route path="/desk" element={<RequireLogin role="EMPLOYEE"><DeskPage /></RequireLogin>} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

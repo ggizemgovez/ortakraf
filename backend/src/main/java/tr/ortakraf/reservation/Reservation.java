@@ -14,6 +14,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import tr.ortakraf.catalog.Item;
+import tr.ortakraf.common.ApiErrors;
 import tr.ortakraf.member.Member;
 
 /** A member's booking of one item for a date range; both days are included. */
@@ -60,6 +61,14 @@ public class Reservation {
 
 	public boolean isPending() {
 		return status == ReservationStatus.PENDING;
+	}
+
+	/** US-14: only a reservation that was not picked up yet can be cancelled. */
+	public void cancel() {
+		if (!isPending()) {
+			throw new ApiErrors.Conflict("Only a pending reservation can be cancelled");
+		}
+		status = ReservationStatus.CANCELLED;
 	}
 
 	public Long getId() {

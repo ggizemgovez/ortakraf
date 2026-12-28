@@ -120,4 +120,48 @@ class ReservationServiceTest {
 
 		assertThatThrownBy(() -> service.reserve(ayse, request)).isInstanceOf(ApiErrors.Conflict.class);
 	}
+
+	@Test
+	@DisplayName("US-14: the member sees only their own reservations, with item, dates and status")
+	void listsOwnReservations() {
+		reserve(ayse, TODAY, TODAY.plusDays(1));
+		reserve(ayse, TODAY.plusDays(5), TODAY.plusDays(6));
+		reserve(fatma, TODAY.plusDays(10), TODAY.plusDays(11));
+
+		var mine = service.mine(ayse);
+
+		assertThat(mine).extracting(ReservationDto::startDate).containsExactly(TODAY.plusDays(5), TODAY);
+		assertThat(mine).allSatisfy(r -> {
+			assertThat(r.itemName()).isEqualTo("Bosch Drill");
+			assertThat(r.status()).isEqualTo(ReservationStatus.PENDING);
+		});
+	}
+
+	@Test
+	@DisplayName("US-14: cancelling a PENDING reservation makes it CANCELLED and frees the dates")
+	void cancelFreesTheDates() {
+		long id = reserve(ayse, TODAY, TODAY.plusDays(3)).id();
+
+		assertThat(service.cancel(ayse, id).status()).isEqualTo(ReservationStatus.CANCELLED);
+
+		assertThat(reserve(fatma, TODAY, TODAY.plusDays(3)).status()).isEqualTo(ReservationStatus.PENDING);
+	}
+
+	@Test
+	@DisplayName("US-14: a reservation that is already cancelled cannot be cancelled again")
+	void cancelTwiceIsRejected() {
+		long id = reserve(ayse, TODAY, TODAY.plusDays(3)).id();
+		service.cancel(ayse, id);
+
+		assertThatThrownBy(() -> service.cancel(ayse, id)).isInstanceOf(ApiErrors.Conflict.class);
+	}
+
+	@Test
+	@DisplayName("US-14: another member's reservation cannot be cancelled")
+	void cannotCancelOthers() {
+		long id = reserve(ayse, TODAY, TODAY.plusDays(3)).id();
+
+		assertThatThrownBy(() -> service.cancel(fatma, id)).isInstanceOf(ApiErrors.NotFound.class);
+		assertThat(reservations.findById(id).orElseThrow().isPending()).isTrue();
+	}
 }

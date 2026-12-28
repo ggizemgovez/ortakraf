@@ -1,9 +1,15 @@
 package tr.ortakraf.reservation;
 
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
 
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
+
+import jakarta.persistence.LockModeType;
 
 public interface ReservationRepository extends JpaRepository<Reservation, Long> {
 
@@ -15,4 +21,12 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 			  and r.startDate <= :end and r.endDate >= :start
 			""")
 	boolean existsPendingOverlap(long itemId, LocalDate start, LocalDate end);
+
+	@EntityGraph(attributePaths = { "item", "item.branch" })
+	List<Reservation> findByMemberIdOrderByStartDateDescIdDesc(long memberId);
+
+	/** Locks the row, so that a cancellation and a checkout of the same reservation cannot both succeed. */
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("select r from Reservation r where r.id = :id")
+	Optional<Reservation> findForUpdateById(long id);
 }
