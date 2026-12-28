@@ -1,0 +1,98 @@
+$ ./mvnw test
+[INFO]  T E S T S
+[INFO] Running tr.ortakraf.ApiIntegrationTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.849 s -- in tr.ortakraf.ApiIntegrationTest
+[INFO] Running tr.ortakraf.auth.AuthServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.600 s -- in tr.ortakraf.auth.AuthServiceTest
+[INFO] Running tr.ortakraf.BorrowingIntegrationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.500 s -- in tr.ortakraf.BorrowingIntegrationTest
+[INFO] Running tr.ortakraf.catalog.CatalogServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.821 s -- in tr.ortakraf.catalog.CatalogServiceTest
+[INFO] Running tr.ortakraf.loan.LoanServiceTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.843 s -- in tr.ortakraf.loan.LoanServiceTest
+[INFO] Running tr.ortakraf.reservation.ReservationServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.693 s -- in tr.ortakraf.reservation.ReservationServiceTest
+[INFO] Running tr.ortakraf.security.TokenServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in tr.ortakraf.security.TokenServiceTest
+[INFO] Results:
+[INFO] Tests run: 62, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  15.971 s
+
+Tests by class (62)
+
+tr.ortakraf.ApiIntegrationTest
+  passed  employeeDesk
+  passed  filterAndSearch
+  passed  branchesArePublic
+  passed  registration
+  passed  memberSeesHomeBranchCatalogue
+  passed  wrongPassword
+  passed  invalidRegistration
+  passed  memberCannotOpenDesk
+  passed  duplicateRegistration
+  passed  unknownItem
+  passed  catalogueNeedsLogin
+
+tr.ortakraf.auth.AuthServiceTest
+  passed  employeeLogin
+  passed  registerCreatesMemberWithDefaults
+  passed  registerRejectsDuplicateEmail
+  passed  unknownEmail
+  passed  registerRejectsUnknownBranch
+  passed  wrongPassword
+  passed  memberLogin
+  passed  registerHashesPassword
+
+tr.ortakraf.BorrowingIntegrationTest
+  passed  onlyMembersReserve
+  passed  listAndCancel
+  passed  simultaneousReservations
+  passed  deskCheckout
+  passed  wholeCycle
+  passed  missingDate
+  passed  myLoans
+  passed  reserving
+
+tr.ortakraf.catalog.CatalogServiceTest
+  passed  paging
+  passed  searchIsCaseInsensitive
+  passed  itemOnLoanIsNotAvailable
+  passed  searchWithoutMatches
+  passed  onlyHomeBranchItems
+  passed  itemDetails
+  passed  retiredItemsHidden
+  passed  categoryFilter
+  passed  unknownItem
+
+tr.ortakraf.loan.LoanServiceTest
+  passed  onlyOwnActiveLoans
+  passed  checkoutSavesConditionReport
+  passed  returnSavesSecondReport
+  passed  onlyPendingReservations
+  passed  overdueAfterDueDate
+  passed  deskListMarksReady
+  passed  returnEndsLoan
+  passed  itemCanBeReservedAgain
+  passed  onlyOwnBranch
+  passed  returnOnlyOwnBranch
+  passed  myLoansShowsDaysLeft
+  passed  checkoutStartsLoan
+  passed  onlyOnReservedDays
+
+tr.ortakraf.reservation.ReservationServiceTest
+  passed  neighbouringDatesAreFree
+  passed  createsPendingReservation
+  passed  cannotCancelOthers
+  passed  pastStartIsRejected
+  passed  overlapIsRejected
+  passed  cancelTwiceIsRejected
+  passed  listsOwnReservations
+  passed  cancelFreesTheDates
+  passed  unavailableItemIsRejected
+  passed  endBeforeStartIsRejected
+
+tr.ortakraf.security.TokenServiceTest
+  passed  rejectsForeignSignature
+  passed  issuesVerifiableToken
+  passed  rejectsExpiredToken
